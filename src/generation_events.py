@@ -90,7 +90,8 @@ with open('utils/date_time_now.json', 'w') as file:
         'day':da,
         'hour':ho,
         'minute':mi
-    }, file)
+    },
+        file)
 
 logs_df = pd.DataFrame(events)
 logs_df.to_csv('../data/logs.csv', mode='a', header=False, index=False)
