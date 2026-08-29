@@ -1,4 +1,4 @@
-time_intervals = ['00:00:00', '06:00:00', '12:00:00', '18:00:00', '24:00:00']
+time_intervals = ['00:00:00', '06:00:00', '12:00:00', '18:00:00', '23:59:59']
 day_of_week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 weather = {'sunny': 0.35, 'cloudy': 0.35, 'rainy': 0.2, 'snowy': 0.1}
 count_days_per_month = [-1, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]

@@ -27,13 +27,13 @@ def dist_day(m0, d0, m1, d1):
 
 def calc_day_before_holidays(month, day):
     return min(
-        [dist_day(month, day, mo, da) for mo in range(12) for da in russian_holidays[mo]]
+        [dist_day(month, day, mo, da) for mo in range(1, 13) for da in russian_holidays[mo]]
     )
 
 
 def calc_day_after_holidays(month, day):
     return min(
-        [dist_day(mo, da, month, day) for mo in range(12) for da in russian_holidays[mo]]
+        [dist_day(mo, da, month, day) for mo in range(1, 13) for da in russian_holidays[mo]]
     )
 
 
