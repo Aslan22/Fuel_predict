@@ -3,7 +3,6 @@ import threading
 from datetime import datetime
 import json
 from pathlib import Path
-from src.gas_stations.generation_stations import gas_station
 from src.utils.config import count_fuel_station
 import src.utils.config
 from utils import utils, config
@@ -14,18 +13,18 @@ from src.converter import Converter
 
 
 cars_model: pd.DataFrame
+events = []
 
 def get_distribution(traffic, coeff) -> np.ndarray:
     e = np.array(coeff)
     e = np.exp(e) / np.sum(np.exp(e))
     return np.array(traffic) * e
 
-events = []
-
 
 def get_traffic_per_interval(traffic):
     traffic = get_distribution(traffic, config.traffic_coeff)
     return [sum(traffic[:6]), sum(traffic[6:12]), sum(traffic[12:18]), sum(traffic[18:])]
+
 
 
 def generate_logs(id_gs: int = 0, traffic_per_day: int = 0, collect_hours: int = 24):
@@ -61,12 +60,13 @@ def generate_logs(id_gs: int = 0, traffic_per_day: int = 0, collect_hours: int =
                 'vol': vol,
                 'id_gs': id_gs
             }
+            events.append(event)
             mnt = max(1, int(60/traffic[ho] * np.random.normal(1, 0.2)))
 
             date_now.add(minute=mnt)
             if ho != date_now.hour:
                 break
-            events.append(event)
+
 
         if date_now.hour == ho:
             date_now.add(hour=1)
@@ -76,17 +76,17 @@ def generate_logs(id_gs: int = 0, traffic_per_day: int = 0, collect_hours: int =
 
 def run_collect(mode: str='w', batch: str = 'logs', collect_hours: int = 24 ):
 
-    global cars_model
+    global cars_model, events
 
     cars_model = pd.read_csv('cars_model/cars_model.csv')
     gas_stations = pd.read_csv('gas_stations/generated_gas_stations.csv')
 
     threads = []
-
+    events = []
 
     for id_gs in range(count_fuel_station):
         thr = threading.Thread(target=generate_logs,
-                                        args=(id_gs, gas_stations['traffic'].iloc[id_gs], collect_hours), daemon=False)
+                                        args=(id_gs, gas_stations['traffic'].iloc[id_gs], collect_hours), daemon=True)
         thr.start()
         threads.append(thr)
 
@@ -124,11 +124,3 @@ def run_collect(mode: str='w', batch: str = 'logs', collect_hours: int = 24 ):
     for i in range(count_fuel_station):
         conv = Converter(logs_df.loc[logs_df['id_gs'] == i], mode=mode, file_name=f'data{i}.csv', traffic=get_traffic_per_interval(gas_stations.iloc[i]['traffic']))
         conv.to_data()
-
-
-
-
-
-
-
-

@@ -53,7 +53,7 @@ class Converter:
                 data_ = eve.loc[
                     (time_delta0 <= eve['datetime']) & (eve['datetime'] < time_delta1)]
 
-                if len(data_) > self.traffic[interval] * 0.8:
+                if len(data_) > self.traffic[interval] * 0.7:
                     add_data.loc[len(add_data)] = [year, month, day, calc_day_of_week(year, month, day), interval,
                                                    np.random.choice(a=list(weather.keys()), p=list(weather.values())),
                                                    calc_day_before_holidays(month, day),

@@ -57,6 +57,8 @@ class LightModel:
             else:
                 self.model = DecisionTreeRegressor(**self.params).fit(x, y)
 
+        return self
+
     def predict(self, x: pd.DataFrame):
         return self.model.predict(x)
 
@@ -93,6 +95,8 @@ class Boosting:
                 self.model = XGBRegressor(**self.params).fit(x, y)
             elif self.mode == 'LightGBM':
                 self.model = LGBMRegressor(**self.params).fit(x, y)
+
+        return self
 
     def predict(self, x: pd.DataFrame):
         return self.model.predict(x)
