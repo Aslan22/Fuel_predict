@@ -67,6 +67,7 @@ while True:
 
     X_test, _, y_test, _ = preprocessor.Preprocessor(strategy_nan='mean', strategy_cat='ohe',
                                                      cols_cat=['weather'],
+
                                                      test_size=0, shuffle=False).pipeline(data_last)
     y_score = model.predict(X_test)
     metrics = {
