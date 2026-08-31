@@ -1,0 +1,10 @@
+catboost==1.2.10
+category_encoders==2.10.0
+joblib==1.5.1
+kagglehub==1.0.2
+lightgbm==4.7.0
+numpy==2.5.2
+optuna==4.9.0
+pandas==3.0.5
+scikit_learn==1.9.0
+xgboost==3.4.1

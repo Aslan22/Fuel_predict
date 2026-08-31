@@ -11,10 +11,10 @@ import pandas as pd
 import csv
 from src.converter import Converter
 
-
 cars_model: pd.DataFrame
-events = []
+gas_stations: pd.DataFrame
 
+events = []
 def get_distribution(traffic, coeff) -> np.ndarray:
     e = np.array(coeff)
     e = np.exp(e) / np.sum(np.exp(e))
@@ -76,7 +76,7 @@ def generate_logs(id_gs: int = 0, traffic_per_day: int = 0, collect_hours: int =
 
 def run_collect(mode: str='w', batch: str = 'logs', collect_hours: int = 24 ):
 
-    global cars_model, events
+    global cars_model, events, gas_stations
 
     cars_model = pd.read_csv('cars_model/cars_model.csv')
     gas_stations = pd.read_csv('gas_stations/generated_gas_stations.csv')

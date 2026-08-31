@@ -9,7 +9,7 @@ data_columns = [
     'days_before_holiday', 'days_after_holiday', 'emergency',
     'lag1', 'lag2', 'lag3', 'lag7', 'lag30', 'lag365', 'mean7', 'demand'
 ]
-count_fuel_station = 15
+count_fuel_station = 5
 
 traffic_coeff = [1, 0.5, 0.5, 0.5, 0.5, 1, 1, 1.5, 1.5, 1.5, 1.5, 1, 1, 1, 1, 1, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1, 1, 1]
 
